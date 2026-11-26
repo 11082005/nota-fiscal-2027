@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import BotaoExemplo from "@/components/BotaoExemplo";
 
 export const metadata: Metadata = {
   title: "Nota Fiscal 2027",
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/empresa">Minha empresa</Link>
             </nav>
           </aside>
-          <main className="main">{children}</main>
+          <main className="main">
+            <div className="topbar"><BotaoExemplo /></div>
+            {children}
+          </main>
         </div>
       </body>
     </html>

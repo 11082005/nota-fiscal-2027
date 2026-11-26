@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { uid, useEmpresa, useNotas, useTomadores } from "@/lib/store";
+import { SERVICO_EXEMPLO, TOMADORES_EXEMPLO } from "@/lib/exemplo";
 import { aliquotasPorAno, brl, calcularTributos, RETENCOES_ZERADAS } from "@/lib/tax";
 import type { AliquotasIbsCbs, DadosEmissao, ItemServico, NotaEmitida, Retencoes, Tomador } from "@/lib/types";
 
@@ -25,6 +26,13 @@ export default function Emitir() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
 
+  useEffect(() => {
+    if (!ok || !new URLSearchParams(window.location.search).has("exemplo")) return;
+    const { competencia: comp, ...serv } = SERVICO_EXEMPLO;
+    setServico((s) => ({ ...s, ...serv }));
+    setCompetencia(comp);
+    setTomadorId(TOMADORES_EXEMPLO[0].id);
+  }, [ok]);
   useEffect(() => { if (empresa) setAliquotaIss(empresa.aliquotaIssPadrao); }, [empresa]);
   useEffect(() => { setAliq(aliquotasPorAno(Number(competencia.slice(0, 4)))); }, [competencia]);
 
@@ -77,6 +85,9 @@ export default function Emitir() {
     <>
       <h1>Emitir NFS-e</h1>
       <p className="lead">DPS {empresa.serieDps}/{empresa.proximoNumeroDps} · {empresa.razaoSocial}</p>
+      {tomadorId === TOMADORES_EXEMPLO[0].id && servico.descricao === SERVICO_EXEMPLO.descricao && (
+        <div className="alert ok">Dados de exemplo preenchidos. Confira e clique em &quot;Emitir NFS-e&quot; no final da página.</div>
+      )}
       {erro && <div className="alert err">{erro}</div>}
       <form onSubmit={emitir}>
         <div className="card">
