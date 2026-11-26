@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useNotas } from "@/lib/store";
 import { brl } from "@/lib/tax";
+import { baixarPdfDanfse } from "@/lib/pdf";
 
 export default function DetalheNota() {
   const { id } = useParams<{ id: string }>();
@@ -42,7 +43,8 @@ export default function DetalheNota() {
         <div className="row">
           <button className="btn ghost" onClick={() => setVerXml((v) => !v)}>{verXml ? "Ocultar XML" : "Ver XML da DPS"}</button>
           <button className="btn ghost" onClick={baixarXml}>Baixar XML</button>
-          <button className="btn" onClick={() => window.print()}>Imprimir DANFSe</button>
+          <button className="btn ghost" onClick={() => window.print()}>Imprimir</button>
+          <button className="btn" onClick={() => baixarPdfDanfse(n)}>Baixar PDF</button>
         </div>
       </div>
       {n.ambiente === "homologacao" && <div className="alert warn">Documento emitido em homologação: sem valor fiscal.</div>}

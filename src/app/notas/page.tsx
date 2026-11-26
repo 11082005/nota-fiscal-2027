@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useNotas } from "@/lib/store";
 import { brl } from "@/lib/tax";
+import { baixarPdfDanfse } from "@/lib/pdf";
 
 export default function Notas() {
   const [notas] = useNotas();
@@ -27,7 +28,7 @@ export default function Notas() {
       <div className="card table-wrap">
         {notas.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nenhuma nota ainda.</p> : (
           <table>
-            <thead><tr><th>DPS</th><th>Emissão</th><th>Tomador</th><th>Status</th><th className="num">Valor</th><th className="num">IBS/CBS</th></tr></thead>
+            <thead><tr><th>DPS</th><th>Emissão</th><th>Tomador</th><th>Status</th><th className="num">Valor</th><th className="num">IBS/CBS</th><th></th></tr></thead>
             <tbody>
               {notas.map((n) => (
                 <tr key={n.id}>
@@ -37,6 +38,7 @@ export default function Notas() {
                   <td><span className={`badge ${n.status}`}>{n.status}</span></td>
                   <td className="num">{brl(n.calculo.baseCalculo)}</td>
                   <td className="num">{brl(n.calculo.ibsCbs.total)}</td>
+                  <td><button className="btn ghost" onClick={() => baixarPdfDanfse(n)}>PDF</button></td>
                 </tr>
               ))}
             </tbody>
